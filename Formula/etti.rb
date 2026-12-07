@@ -9,14 +9,14 @@ class Etti < Formula
   on_macos do
     depends_on arch: :arm64
     depends_on macos: :sonoma
-    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.17/etti-0.1.17-a14ddb797db3-macos-arm64.tar.gz"
-    sha256 "1802789a3f25c600f9b930cabf419e547d0f51e38040f97e3f910e8091a29145"
+    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.18/etti-0.1.18-4cba99496704-macos-arm64.tar.gz"
+    sha256 "9e10e6c4de71fe8a73fbc600a734bc39713e55927de6066ca13ddcab625c329c"
   end
 
   on_linux do
     depends_on arch: :x86_64
-    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.17/etti-0.1.17-a14ddb797db3-linux-x86_64-musl.tar.gz"
-    sha256 "f340bc566cbcf3aa61e6eeda4cbc25712dd385152a5a42dbde9062d1904180a6"
+    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.18/etti-0.1.18-4cba99496704-linux-x86_64-musl.tar.gz"
+    sha256 "3b1d98ee39e633b2db60fe0c1f167fb41a104b085ca21a61bfa361c71ab825d3"
   end
 
   def install
