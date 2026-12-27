@@ -9,14 +9,14 @@ class Etti < Formula
   on_macos do
     depends_on arch: :arm64
     depends_on macos: :sonoma
-    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.22/etti-0.1.22-5f7aedd316b8-macos-arm64.tar.gz"
-    sha256 "87022cf99769b6eff66817d709b60e9aa3abf266027e0b831845d5ba57ffab1b"
+    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.23/etti-0.1.23-db3dc238208e-macos-arm64.tar.gz"
+    sha256 "f408e12240ff1485c052f30c3290076fe3698d37070e5f3f39110440fc2ba094"
   end
 
   on_linux do
     depends_on arch: :x86_64
-    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.22/etti-0.1.22-5f7aedd316b8-linux-x86_64-musl.tar.gz"
-    sha256 "e14f44907678450c4301cfcd4a333870108b62a719aa3b4cfa1a908bc081dfd2"
+    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.23/etti-0.1.23-db3dc238208e-linux-x86_64-musl.tar.gz"
+    sha256 "69bcbfc2ce32e42acb9f5e18d705ffc6bd3ccd3c20e096cd6877eacb529989a3"
   end
 
   def install
@@ -34,6 +34,8 @@ class Etti < Formula
       either is refused by name. Only local runwatch export remains; it is on by default and
       does nothing unless a local runwatch advertises itself at
       $XDG_DATA_HOME/runwatch/advertise.json or ~/.local/share/runwatch/advertise.json.
+      Usage ping: off by default; `etti usage on` enables an opt-in anonymous daily ping that
+      sends only schema, install id, version, os, arch and date.
       Stores: this release stores in SQLite. A store written by an earlier release (Etti
       0.1.7-0.1.11, DuckDB) is refused as store_format before it opens.
       There is no migration or read-old path, and the store is never deleted or rewritten.
