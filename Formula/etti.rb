@@ -9,14 +9,14 @@ class Etti < Formula
   on_macos do
     depends_on arch: :arm64
     depends_on macos: :sonoma
-    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.23/etti-0.1.23-db3dc238208e-macos-arm64.tar.gz"
-    sha256 "f408e12240ff1485c052f30c3290076fe3698d37070e5f3f39110440fc2ba094"
+    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.24/etti-0.1.24-fd5f8338b2f8-macos-arm64.tar.gz"
+    sha256 "b6641b115204e6e4205f990fd3ebf0e15ca13abecb53c68c8f7cabb521cbaaf3"
   end
 
   on_linux do
     depends_on arch: :x86_64
-    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.23/etti-0.1.23-db3dc238208e-linux-x86_64-musl.tar.gz"
-    sha256 "69bcbfc2ce32e42acb9f5e18d705ffc6bd3ccd3c20e096cd6877eacb529989a3"
+    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.24/etti-0.1.24-fd5f8338b2f8-linux-x86_64-musl.tar.gz"
+    sha256 "34fc8870cc0664bea9f56b136349e0969644f94afef5a1708c55fb2f6badaea2"
   end
 
   def install
@@ -31,9 +31,14 @@ class Etti < Formula
       Setup stores locally in private, unencrypted auth.json; it does not authenticate the key
       or start inference. No Keychain access or automatic migration.
       Telemetry: the Langfuse and ClickStack targets are removed, and a leftover config naming
-      either is refused by name. Only local runwatch export remains; it is on by default and
-      does nothing unless a local runwatch advertises itself at
-      $XDG_DATA_HOME/runwatch/advertise.json or ~/.local/share/runwatch/advertise.json.
+      either is refused by name. Only the local diagnostics export remains; it is on by default
+      and does nothing unless a local advertisement is accepted. Etti reads
+      $XDG_DATA_HOME/tracebook/advertise.json or ~/.local/share/tracebook/advertise.json (schema
+      tracebook.advertise.v1, header x-tracebook-token) first, and falls back to the legacy
+      $XDG_DATA_HOME/runwatch/advertise.json or ~/.local/share/runwatch/advertise.json (schema
+      runwatch.advertise.v1, header x-runwatch-token) only when no tracebook advertisement is
+      accepted. Each file must pass the same owner-only, single-link, schema and self-consistency
+      checks; a file that fails is ignored silently. This formula depends on the runwatch package.
       Usage ping: off by default; `etti usage on` enables an opt-in anonymous daily ping that
       sends only schema, install id, version, os, arch and date.
       Stores: this release stores in SQLite. A store written by an earlier release (Etti
