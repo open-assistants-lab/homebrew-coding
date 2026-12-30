@@ -9,14 +9,14 @@ class Etti < Formula
   on_macos do
     depends_on arch: :arm64
     depends_on macos: :sonoma
-    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.24/etti-0.1.24-fd5f8338b2f8-macos-arm64.tar.gz"
-    sha256 "b6641b115204e6e4205f990fd3ebf0e15ca13abecb53c68c8f7cabb521cbaaf3"
+    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.25/etti-0.1.25-86bc2b6abef7-macos-arm64.tar.gz"
+    sha256 "dd65bbcf5b1ea6fcd682e2eb0b60c87f74b08019ac682d824c836a4af30d2d15"
   end
 
   on_linux do
     depends_on arch: :x86_64
-    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.24/etti-0.1.24-fd5f8338b2f8-linux-x86_64-musl.tar.gz"
-    sha256 "34fc8870cc0664bea9f56b136349e0969644f94afef5a1708c55fb2f6badaea2"
+    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.25/etti-0.1.25-86bc2b6abef7-linux-x86_64-musl.tar.gz"
+    sha256 "c330161fb8560ad4a29976c56e73bd96b54a611f81c210429b7c3396b479119b"
   end
 
   def install
@@ -47,7 +47,7 @@ class Etti < Formula
       Start a fresh state directory only deliberately, or restore a pre-cutover backup taken
       before the cut and open that copy with the earlier release that wrote it.
       Tools share your OS user. Cloud coding requires Internet and can incur charges.
-      Each project folder selects its own history; plain launches start fresh sessions.
+      Each project folder selects its own history; launches start fresh sessions, except after a crash.
       Keys, configuration and conversation stores are not erased by uninstall.
     EOS
   end
