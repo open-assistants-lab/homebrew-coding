@@ -3,8 +3,9 @@ class Etti < Formula
   desc "Experimental coding assistant"
   homepage "https://github.com/open-assistants-lab/homebrew-coding"
   license "MIT"
+  revision 1
 
-  depends_on "open-assistants-lab/telemetry/runwatch"
+  depends_on "open-assistants-lab/telemetry/tracebook"
 
   on_macos do
     depends_on arch: :arm64
@@ -38,7 +39,7 @@ class Etti < Formula
       $XDG_DATA_HOME/runwatch/advertise.json or ~/.local/share/runwatch/advertise.json (schema
       runwatch.advertise.v1, header x-runwatch-token) only when no tracebook advertisement is
       accepted. Each file must pass the same owner-only, single-link, schema and self-consistency
-      checks; a file that fails is ignored silently. This formula depends on the runwatch package.
+      checks; a file that fails is ignored silently. This formula depends on the tracebook package.
       Usage ping: off by default; `etti usage on` enables an opt-in anonymous daily ping that
       sends only schema, install id, version, os, arch and date.
       Stores: this release stores in SQLite. A store written by an earlier release (Etti
