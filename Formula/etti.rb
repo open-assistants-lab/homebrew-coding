@@ -3,21 +3,20 @@ class Etti < Formula
   desc "Experimental coding assistant"
   homepage "https://github.com/open-assistants-lab/homebrew-coding"
   license "MIT"
-  revision 1
 
   depends_on "open-assistants-lab/telemetry/tracebook"
 
   on_macos do
     depends_on arch: :arm64
     depends_on macos: :sonoma
-    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.25/etti-0.1.25-86bc2b6abef7-macos-arm64.tar.gz"
-    sha256 "dd65bbcf5b1ea6fcd682e2eb0b60c87f74b08019ac682d824c836a4af30d2d15"
+    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.26/etti-0.1.26-11617817bfa6-macos-arm64.tar.gz"
+    sha256 "2b9b6c2dacf1ebd6b643c187a7fe5a4439a9338a03a9e4289a469da64955f139"
   end
 
   on_linux do
     depends_on arch: :x86_64
-    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.25/etti-0.1.25-86bc2b6abef7-linux-x86_64-musl.tar.gz"
-    sha256 "c330161fb8560ad4a29976c56e73bd96b54a611f81c210429b7c3396b479119b"
+    url "https://github.com/open-assistants-lab/homebrew-coding/releases/download/v0.1.26/etti-0.1.26-11617817bfa6-linux-x86_64-musl.tar.gz"
+    sha256 "64166db725ed43ef1bd4d2ed54e01879d7ac0bfca25d66cff47863860f797c8c"
   end
 
   def install
